@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기출지우개 : 2027 관세직 9급</title>
-<meta name="description" content="국가직 9급 관세직 관세법개론·회계원리 기출을 OX로 넘기며 확실한 것은 지우고 모르는 것만 남기는 폰 공부 앱">
+<meta name="description" content="국가직 9급 관세직 관세법개론·회계원리·국어·영어 기출을 OX로 넘기며 확실한 것은 지우고 모르는 것만 남기는 폰 공부 앱">
 <meta name="theme-color" content="#5b3f9e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -60,7 +60,7 @@ main{padding:14px 16px;max-width:680px;margin:0 auto}
 .ptab td,.ptab th{border:1px solid var(--line);padding:4px 5px;text-align:center;vertical-align:middle}
 .ptab th{background:var(--card);font-weight:700}
 .ptab td:first-child{font-weight:600}
-.choice{font-size:19px;font-weight:600;margin:10px 0 14px;line-height:1.55}
+.choice{font-size:19px;font-weight:600;margin:10px 0 14px;line-height:1.55;white-space:pre-line}
 .choice .red{color:var(--x);text-decoration:line-through;text-decoration-thickness:2px}
 .choice .hl{background:#fff3a3;color:#000;border-radius:3px;padding:0 2px}
 .choice .focus{background:var(--focus);border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -108,7 +108,7 @@ details{margin-top:6px} summary{cursor:pointer;color:var(--acc);font-size:14px;f
 .pill{display:inline-block;min-width:30px;text-align:center;border-radius:8px;padding:1px 6px;font-size:12px;font-weight:700;background:var(--line)}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px}
 .exam .q{margin:14px 0 6px;font-weight:700}
-.exam .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;color:var(--ink)}
+.exam .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;color:var(--ink);white-space:pre-line}
 .exam .opt.sel{border-color:var(--acc);background:var(--acc-bg)}
 .exam .opt.right{border-color:var(--o);background:var(--o-bg)} .exam .opt.wrongsel{border-color:var(--x);background:var(--x-bg)}
 .sticky-bottom{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0}
@@ -361,6 +361,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
 .srow .tag{flex:0 0 auto}
 .stat.s4{grid-template-columns:repeat(4,1fr)}
 .stat.s3{grid-template-columns:repeat(3,1fr)}
+.stat.s5{grid-template-columns:repeat(5,1fr);gap:5px} .stat.s5 div{padding:8px 2px} .stat.s5 b{font-size:19px} .stat.s5 span{font-size:11.5px}
 .subj{margin-top:10px;border-top:1px solid var(--line)}
 .subj .sr{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:6px;align-items:center;width:100%;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left}
 .subj button.sr{cursor:pointer}
@@ -518,13 +519,15 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
 <script>
 /* ===== 데이터 ===== */
 const CIRC='①②③④⑤';
-// 과목(12-13, 국가직 9급 관세직 전문과목 둘): 기출(2022~2026)은 과목마다 4지선다 20문항, 다섯 과목 100문항 100분.
+// 과목(12-13, 국가직 9급 관세직: 전문과목 둘 + 공통과목 국어·영어): 기출(2022~2026)은 과목마다 4지선다 20문항, 다섯 과목 100문항 100분.
 // 2027년부터 한국사는 한국사능력검정시험 3급으로 대체되고 국어·영어·관세법개론·회계원리 네 과목 각 25문항(보도 기준).
 // 과목마다 100점 만점, 과목 40점 미만 과락. 합격선은 해마다 선발 인원으로 정해져 앱에선 따로 표시하지 않는다.
 // n = 기출 한 시험지의 문항 수(실전 시간 = 문항당 1분)
 const SUBJECTS=[
   {id:'cus', n:20, name:'관세법', full:'관세법개론'},
   {id:'acc', n:20, name:'회계원리', full:'회계원리'},
+  {id:'kor', n:20, name:'국어', full:'국어'},
+  {id:'eng', n:20, name:'영어', full:'영어'},
 ];
 const SUBJ=Object.fromEntries(SUBJECTS.map(x=>[x.id,x.name])), SUBJ_FULL=Object.fromEntries(SUBJECTS.map(x=>[x.id,x.full]));
 let D=null;              // cards.json
@@ -791,7 +794,7 @@ function buildQueue(five){
 // 새 카드 과목(11-01 PD, 공인중개사 앱에서 가져옴: 1회독은 한 과목을 쭉 보고 다음 과목으로). 새 카드는 지금 과목(S.focus)에서만 나오고,
 // 그 과목 안에서는 cards.json 순서(논점 묶음)대로다. 복습·지운 카드 검사는 모든 과목에서 섞여 나와, 회독이 늘수록 매일 전 과목을 보게 된다.
 // 지금 과목의 새 카드가 다 떨어지면 SUBJ_ORDER에서 새 카드가 남은 다음 과목으로 저절로 넘어간다. 오늘 탭 과목 표를 눌러 바꿀 수 있다.
-const SUBJ_ORDER=['cus','acc']; // 관세법 → 회계원리
+const SUBJ_ORDER=['cus','acc','kor','eng']; // 관세법 → 회계원리 → 국어 → 영어
 function freshBy(){ const o={}; for(const c of D.cards){ const s=S.cards[c.id]; if(!s||!s.st){ const k=D.questions[c.q].subject; o[k]=(o[k]||0)+1; } } return o; }
 // PD가 과목 표에서 직접 고른 과목(S.focusUser)은 새 카드가 떨어질 때까지 그대로 둔다. 저절로 잡힌 과목은 매번 SUBJ_ORDER에서
 // 새 카드가 남은 첫 과목으로 다시 잡는다(카드가 없던 과목이 들어오면 순서대로 거기부터)
@@ -800,7 +803,7 @@ function focusSubj(fb){
   if(f&&fb[f]&&S.focusUser) return f;
   const n=SUBJ_ORDER.find(x=>fb[x])||'';
   if(n!==f||(S.focusUser&&!fb[f])){
-    if(f&&n&&n!==f) S.notice=(S.notice?S.notice+' ':'')+(fb[f]?`새 카드는 이제 ${SUBJ[n]}에서 나옵니다(과목 순서: 관세법 → 회계원리). 다른 과목은 맨 위 과목 표를 누르면 바뀝니다.`:`✓ ${SUBJ[f]} 새 카드를 다 봤습니다. 이제 새 카드는 ${SUBJ[n]}에서 나옵니다.`);
+    if(f&&n&&n!==f) S.notice=(S.notice?S.notice+' ':'')+(fb[f]?`새 카드는 이제 ${SUBJ[n]}에서 나옵니다(과목 순서: 관세법 → 회계원리 → 국어 → 영어). 다른 과목은 맨 위 과목 표를 누르면 바뀝니다.`:`✓ ${SUBJ[f]} 새 카드를 다 봤습니다. 이제 새 카드는 ${SUBJ[n]}에서 나옵니다.`);
     S.focus=n; S.focusUser=0; save();
   }
   return n;
@@ -822,7 +825,7 @@ const SUBVIEW=['concepts','exam'];
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{ view=b.dataset.v; markTab(); render(); });
 function markTab(){ const t=SUBVIEW.includes(view)?'more':view; document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===t)); }
 function goView(v){ view=v; markTab(); render(); }
-function esc(s){ return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+function esc(s){ return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/&lt;(\/?)u&gt;/g,'<$1u>'); } // 국어·영어 지문의 밑줄 <u>…</u>(12-13)만 되살린다
 // 해설 글: **개념어** 굵게, ⟪결론⟫ 형광 밑줄, 선지 번호(①·ㄱ)는 색. 공인중개사 앱의 조문 번호 회색(LAWRE)·기간·금액 숫자 굵게(NUMRE)는 법령용이라 뺐다(11-05)
 function md(t){
   return esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="kw">$1</b>').replace(/⟪(.+?)⟫/g,'<span class="cc">$1</span>').replace(/[①-⑳ㄱ-ㅎ]/g,'<span class="cn">$&</span>');
@@ -919,7 +922,7 @@ function renderToday(){
       <li>지운 카드는 하루 3장씩 몰래 다시 나온다(이것도 바꾼 문장일 수 있다). 틀리면 되살아난다. 현황 탭에서 지운 카드를 한꺼번에 다시 점검할 수도 있다.</li>
       <li>맨 위 <b>전체 진도</b>: 지우지 않은 카드를 전부 한 번씩 보면 1회독, 두 번씩 보면 2회독. 지운 카드는 끝난 것으로 친다.</li>
       <li><b>계산 카드</b>: 번호(①~④)를 고른다. 식이 안 떠오르면 아무거나 누르고 풀이를 읽는다.</li>
-      <li><b>과목</b>: 새 카드는 한 과목씩 나온다(1회독은 한 과목을 쭉 보고 다음 과목으로: 관세법 → 회계원리). 복습과 지운 카드 검사는 모든 과목에서 섞여 나와서, 회독이 늘수록 매일 전 과목을 보게 된다. 맨 위 과목 표에서 다른 과목을 누르면 새 카드 과목이 바뀐다.</li>
+      <li><b>과목</b>: 새 카드는 한 과목씩 나온다(1회독은 한 과목을 쭉 보고 다음 과목으로: 관세법 → 회계원리 → 국어 → 영어). 복습과 지운 카드 검사는 모든 과목에서 섞여 나와서, 회독이 늘수록 매일 전 과목을 보게 된다. 맨 위 과목 표에서 다른 과목을 누르면 새 카드 과목이 바뀐다.</li>
       <li>논점별 보기와 실전(한 과목을 시간 재고 풀기)은 <b>자료</b> 탭에 있다.</li>
     </ol>
   </div>`;
@@ -978,15 +981,15 @@ function accuracy(){
     res[subj]={n, acc:Math.round(p*100), score:n?expected:'-'};
   }
   const avg=(ids,k)=>ids.every(x=>res[x].n)?Math.round(ids.reduce((a,x)=>a+res[x][k],0)/ids.length):'-';
-  const ids=SUBJECTS.map(x=>x.id); res.all={score:avg(ids,'score'), acc:avg(ids,'acc')}; // 한 시험: 두 과목 평균
+  const ids=SUBJECTS.map(x=>x.id); res.all={score:avg(ids,'score'), acc:avg(ids,'acc')}; // 한 시험: 네 과목 평균
   res.pass=false; // 관세직은 정해진 합격 점수가 없다(선발 인원으로 합격선이 정해짐)
   res.avg=res.all.score;
   return res;
 }
-// 예상 점수(k='score')·판단 정확도(k='acc') 표: 두 과목과 평균. 과락(40 미만)은 빨갛게
+// 예상 점수(k='score')·판단 정확도(k='acc') 표: 네 과목과 평균. 과락(40 미만)은 빨갛게
 function scoreHtml(acc,k){
   const u=k==='acc'?'%':'', av=acc.all[k], ok=k==='score'&&acc.pass;
-  return `<div class="stat s3" style="margin-top:8px">${SUBJECTS.map(x=>{ const a=acc[x.id]; return `<div><b${k==='score'&&a.n&&a.score<40?' style="color:var(--x)"':''}>${a.n?a[k]+u:'-'}</b><span>${x.name}${a.n?` (${a.n}장)`:''}</span></div>`; }).join('')}<div><b${ok?' style="color:var(--o)"':''}>${av}${av==='-'?'':u}</b><span>평균${ok?' · 합격선':''}</span></div></div>`;
+  return `<div class="stat s5" style="margin-top:8px">${SUBJECTS.map(x=>{ const a=acc[x.id]; return `<div><b${k==='score'&&a.n&&a.score<40?' style="color:var(--x)"':''}>${a.n?a[k]+u:'-'}</b><span>${x.name}${a.n?` (${a.n}장)`:''}</span></div>`; }).join('')}<div><b${ok?' style="color:var(--o)"':''}>${av}${av==='-'?'':u}</b><span>평균${ok?' · 합격선':''}</span></div></div>`;
 }
 
 let timerId=null, startAt=0;
@@ -1034,8 +1037,8 @@ function renderCard(){
   const H=s.hist[s.hist.length-1], here=w=>H&&H.id===c.id&&H.i===s.i&&H.what===w; // 이 카드에서 방금 누른 것이 w인가
   let html=`<div class="row"><span class="muted">${s.i+1} / ${s.q.length}</span><span class="timer" id="timer">${timerText()}</span>${H?`<button class="undo" data-undo title="${esc(H.label)} 되돌리기">↶ 되돌리기</button>`:''}<button class="btn ghost small" style="flex:0 0 auto;padding:6px 10px" id="quit">그만</button></div>
   <div class="card">
-    <div><span class="tag ${Q.grade}">${Q.grade}급</span><span class="tag">${subj} ${roundName(Q.round)} ${Q.no}번</span>${F.tag?`<span class="tag" style="background:var(--line);color:var(--ink2)">${F.tag}</span>`:''}${st.st===1&&s.phase==='ask'?`<span class="muted" style="font-size:12px">지우기까지 ${dots(st.k.length)}</span>`:''}</div>
-    <div class="muted" style="font-size:12px;margin-top:4px">${Q.unit?esc(Q.unit)+' · ':''}${esc(Q.concept)}</div>
+    <div><span class="tag ${Q.grade}">${Q.grade}급</span><span class="tag">${subj} ${roundName(Q.round)} ${Q.no}번</span>${Q.old?`<span class="tag gd" title="${esc(Q.old)}">옛 유형</span>`:''}${F.tag?`<span class="tag" style="background:var(--line);color:var(--ink2)">${F.tag}</span>`:''}${st.st===1&&s.phase==='ask'?`<span class="muted" style="font-size:12px">지우기까지 ${dots(st.k.length)}</span>`:''}</div>
+    <div class="muted" style="font-size:12px;margin-top:4px">${Q.unit?esc(Q.unit)+' · ':''}${esc(Q.concept)}</div>${Q.old&&s.phase!=='ask'?`<div class="muted" style="font-size:12px">옛 유형: ${esc(Q.old)}</div>`:''}
     ${c.kind==='calc'&&Q.img?qimgHtml(Q.img,`${roundName(Q.round)} ${Q.no}번 문제`,`<div class="qstem">${esc(Q.question)}</div>${Q.passage&&Q.passage.length?`<div class="passage">${passageHtml(Q.passage)}</div>`:''}${s.phase==='ask'?`<div class="choice" style="font-size:16px">${Q.choices.map((t,i)=>`<div style="margin:4px 0">${CIRC[i]} ${esc(t)}</div>`).join('')}</div>`:''}`):(c.mode==='member'?(Q.facts?`<div class="qstem">${esc(Q.facts)}</div>`:''):Q.question?`<div class="qstem">${esc(Q.question)}</div>`:'')}
     ${!(c.kind==='calc'&&Q.img)&&Q.passage&&Q.passage.length&&(c.kind==='calc'||c.n.match(/[①②③④⑤]/))?`<div class="passage">${passageHtml(Q.passage)}</div>`:''}`;
   if(c.kind==='calc'){
@@ -1051,7 +1054,7 @@ function renderCard(){
       html+=`<div class="btns"><button class="btn n" data-p="Y">예</button><button class="btn g" data-p="N">아니오</button></div></div>`;
     }
   } else {
-    html+=`<div class="ask truth">이 문장은 <b>옳은 말인가요?</b><span>${F.test?`${F.tag}: 이 카드 문장 그대로일 수도, 논점 자리가 반대인 문장(다른 회차 기출이나 바로잡은 문장)일 수도 있습니다 · 실전처럼 회색 칠 없이`:`발문이 옳은 것을 묻든 틀린 것을 묻든, 문장 자체가 맞는지만 봅니다${focusRange(c)?' · 회색 칠한 곳이 논점 자리':''}`}</span></div>
+    html+=`<div class="ask truth">${Q.ask?`<b>${esc(Q.ask)}</b>`:'이 문장은 <b>옳은 말인가요?</b>'}<span>${F.test?`${F.tag}: 이 카드 문장 그대로일 수도, 논점 자리가 반대인 문장(다른 회차 기출이나 바로잡은 문장)일 수도 있습니다 · 실전처럼 회색 칠 없이`:`${Q.ask?'발문이 무엇을 묻든 이 선지만 판단합니다':'발문이 옳은 것을 묻든 틀린 것을 묻든, 문장 자체가 맞는지만 봅니다'}${focusRange(c)?' · 회색 칠한 곳이 논점 자리':''}`}</span></div>
     <div class="choice" id="choice">${c.n} ${s.phase==='ask'?(F.test?esc(F.flip?F.flip.text:c.text):shadeFocus(c)):(F.flip?F.flip.a:renderMarked(c))}</div>`;
     if(s.phase==='ask'){
       html+=`<div class="btns"><button class="btn o" data-p="O">O 옳은 말</button><button class="btn x" data-p="X">X 틀린 말</button></div>
@@ -1436,7 +1439,7 @@ function renderSettings(){
     <div class="btns" style="margin-top:8px"><button class="btn ghost small" id="copy">복사</button><button class="btn ghost small" id="paste">붙여넣어 불러오기</button></div></div>
   <div class="card"><b>하루 시간</b><div class="btns" style="margin-top:8px">${[15,30,45,60].map(m=>`<button class="btn ${S.minutes===m?'n':'ghost'} small" data-m="${m}">${m}분</button>`).join('')}</div></div>
   <div class="card"><b>처음부터</b><p class="muted">모든 기록을 지웁니다. 되돌릴 수 없습니다.${SY.token?' 동기화 중이라 다른 기기 기록도 함께 지워집니다.':''}</p><div class="btns"><button class="btn x small" id="reset">기록 전부 지우기</button></div></div>
-  <div class="card muted" style="font-size:13px">문제: 2022~2026년 국가직 9급 공채 필기 관세법개론·회계원리(인사혁신처 국가공무원 채용시스템 공개 문제·최종정답) 원문. 해설·근거는 직접 작성했고, 관세법 조문은 국가법령정보센터 현행(2026-12-13 받음) 원문입니다. 카드 ${D.cards.length.toLocaleString()}장.</div>`;
+  <div class="card muted" style="font-size:13px">문제: 2022~2026년 국가직 9급 공채 필기 관세법개론·회계원리·국어·영어(인사혁신처 국가공무원 채용시스템 공개 문제·최종정답) 원문. 해설·근거는 직접 작성했고, 관세법 조문은 국가법령정보센터 현행(2026-12-13 받음) 원문입니다. 카드 ${D.cards.length.toLocaleString()}장.</div>`;
   main.querySelector('#copy').onclick=()=>{ const ta=main.querySelector('#dump'); ta.select(); try{ navigator.clipboard.writeText(ta.value); alert('복사했습니다'); }catch(e){ document.execCommand('copy'); } };
   main.querySelector('#paste').onclick=()=>{ const v=prompt('복사해 둔 글을 붙여 넣으세요'); if(!v) return; try{ const o=JSON.parse(v); if(!o.cards) throw 0; S=o; S._epoch=Date.now(); normalize(); SNAP=units(S); save(); syncNow(); alert('불러왔습니다'); render(); }catch(e){ alert('형식이 맞지 않습니다'); } };
   main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.minutes=+b.dataset.m; save(); renderSettings(); });
